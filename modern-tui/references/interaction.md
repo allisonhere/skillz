@@ -128,6 +128,15 @@ Forms need explicit focus order, clear active field treatment, validation messag
 
 Never reveal stored passwords/API keys merely because a field receives focus. Mask secrets by default.
 
+## Settings Screens
+
+- **Make Settings a destination.** Expose it in the main menu and command palette. Use a narrow category list and a detail pane with the current values and short descriptions. Mark the active category separately from keyboard focus; do not rely on color alone.
+- **Collapse to one pane in narrow terminals.** `Tab` switches panes; `Enter` on a category opens its controls without changing a value. `Esc` closes the active editor, returns to the categories, then returns to the originating workspace. Preserve the selected category and row across resize and when returning from a child dialog.
+- **Reuse the real editors.** Route configuration rows to existing theme pickers, connection managers, or permission dialogs. Keep their validation and confirmation behavior; a second form should not become a second way to apply the same setting.
+- **Say when each choice takes effect.** Distinguish immediate changes, changes saved on exit, and options applied on restart. If the UI layers saved preferences over a config file, leave untouched defaults inherited and preserve explicit `false` separately from unset. Cancelling a preview must not persist its temporary value.
+
+Verify in a real terminal: enter Settings from a populated workspace, resize with a control selected, cancel an editor, return to the workspace, and relaunch to confirm that the intended changes persisted.
+
 ## Confirmation
 
 Confirmation dialogs should name the object and consequence:

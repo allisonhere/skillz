@@ -1,7 +1,7 @@
 ---
 name: modern-tui
 description: Use when designing, building, or reviewing a keyboard-first TUI (terminal UI) — multi-pane layouts, command palettes, focus/selection, themes, compact terminal graphs — in Bubble Tea/Lipgloss, Ratatui/Crossterm, or a comparable framework.
-version: 1.2.0
+version: 1.3.0
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -37,6 +37,7 @@ Do not force a framework change. Detect and preserve the project's existing stac
 | New TUI from scratch | `references/architecture.md`, then `references/design-language.md` |
 | Restyle / relayout an existing TUI | `references/design-language.md` |
 | Keys, palette, help, forms, scrolling | `references/interaction.md` |
+| Build a settings screen | `references/interaction.md#settings-screens` |
 | Alignment, truncation, emoji/CJK, padding bugs | `references/text-and-width.md` |
 | Panic wrecks the terminal, Ctrl-Z, clipboard, `$EDITOR`, logging | `references/terminal-lifecycle.md` |
 | No color, `TERM=dumb`, piped output, tmux, ASCII fallback | `references/capabilities.md` |
