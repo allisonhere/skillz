@@ -36,6 +36,8 @@ registry to keep in sync — the installer finds skills by scanning for `*/SKILL
 | `wow-forever-api-lookup` | before writing or reviewing WoW Forever API calls: search Forever's UI source, wowlua-ls and community references, then probe the client |
 | `veteran-search` | research that needs facts from the web, repos, or big source trees: primary sources, directory browsing, exact strings, local mirrors, provenance |
 | `shared-host-pwa` | building a no-build web app that syncs across phones and lives on cheap PHP hosting |
+| `tui-docs-screenshots` | documenting a terminal app with real screenshots: headless tmux capture to PNG, a fictional-data sandbox, verified wiki pages |
+| `tidemail-plugins` | building or changing TideMail plugins or the plugin platform: capabilities, screens, themes, catalog, drift tests, CI lint |
 
 `./check-skill` validates all of them; `install-skill --tui` installs interactively.
 
