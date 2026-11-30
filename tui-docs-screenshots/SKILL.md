@@ -46,6 +46,17 @@ tmux kill-session -t shot
 How it works: `tmux capture-pane -p -e` keeps SGR colors; `shot.py` parses them into an
 HTML grid and headless chromium screenshots it. No window ever appears.
 
+### Cropping
+
+Full 150x48 screens waste space: crop to the dialog or pane that matters. `scripts/crop.sh
+IN OUT COL ROW COLS ROWS` crops by terminal cells (a cell is 19.2x42 px at `shot.py`'s
+defaults). Pick the box from a grid overlay: ffmpeg `drawgrid=w=192:h=210:x=28:y=28` plus
+`drawtext` labels every 10 columns and 5 rows, then read each dialog's left, right, top and
+bottom cell. Start on the border cell and end one cell past the far border (the dialog
+shadow is the next cell). For a dialog that is mostly empty, crop to its top rows unless
+the footer or action row is the point (action rows and key hints usually are).
+Keep the originals until the crops are reviewed.
+
 ### Traps we hit
 
 | Symptom | Cause and fix |
