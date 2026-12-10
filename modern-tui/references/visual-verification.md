@@ -71,6 +71,28 @@ update checks and background refresh switched off in the copied config, so a cap
 change the user's library. Capture at two or three sizes; a toggle that sat below the fold at
 34 rows was invisible in the reporter's window.
 
+## Driving the app in a pty with a terminal emulator
+
+tmux `capture-pane` gives one frame. For animation, mouse, and "did it freeze" questions
+use `scripts/pty_frames.py`: it starts the app in a real pty, feeds the output to a
+terminal emulator (`pip install pyte`), and can send keys, SGR mouse clicks at a text
+location, and sample frames over time:
+
+```bash
+python3 scripts/pty_frames.py --rows 36 --cols 110 \
+  --env XDG_CONFIG_HOME=$S/config --env XDG_DATA_HOME=$S/data -- ./app \
+  wait:2 key:S find:About click:About frames:8,0.3 dump
+```
+
+`frames:N,SECS` prints how many lines changed between neighbouring frames: nonzero
+means it animates, zero means frozen. Run the same steps on the build before your change to
+make it a before/after proof (`61` against `0` found a page whose animation never started
+when reached by mouse). Use a sandbox profile, never the user's data. An app that queries the terminal before its first frame (`OSC 11`, `CSI 6n`, see above) needs those answered; tidemail does not. The emulator ignores
+sequences it does not know, so it cannot show a leaked private marker; count the bytes
+(`raw.count(b"7791")`-style) when markers are in play. Unit tests that render with no color
+profile also hide styling bugs: set the profile to truecolor in a test that checks
+widths, or check in the pty.
+
 ## What To Look For
 
 - no line exceeds the terminal width

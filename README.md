@@ -38,6 +38,7 @@ registry to keep in sync — the installer finds skills by scanning for `*/SKILL
 | `shared-host-pwa` | building a no-build web app that syncs across phones and lives on cheap PHP hosting |
 | `tui-docs-screenshots` | documenting a terminal app with real screenshots: headless tmux capture to PNG, a fictional-data sandbox, verified wiki pages |
 | `tidemail-plugins` | building or changing TideMail plugins or the plugin platform: capabilities, screens, themes, catalog, drift tests, CI lint |
+| `tidemail-dev` | changing the TideMail app itself: repo rules, docs-sync and wiki, sandbox and pty checks, filters, move-only retention, safe attachment opening, the Support scene and the mouse hit system |
 
 `./check-skill` validates all of them; `install-skill --tui` installs interactively.
 

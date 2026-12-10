@@ -179,6 +179,20 @@ Patterns that held up in a real client (`tidemail`):
 - **Modals are a separate, later step.** Order: wheel scrolling in scrollable modals, then
   click-to-select in list-style modals (palette, pickers, settings sections), then
   real buttons on confirm dialogs. Leave text inputs and compose alone.
+- **Clickable regions in a cell-drawn page** (an animated scene, a canvas): a layout that
+  is painted cell by cell has no widget tree to hit-test, so register rectangles while
+  drawing (`addHit(x, y, w, h, id)`) and have the row emitter write zero-width hit markers
+  around each rectangle's cells; the compositor strips the markers and records the hit map
+  once per frame. Split style runs at the rectangle's edges so a marker never lands inside
+  one. Markers only exist while mouse support is on, so a page renders the same bytes
+  either way.
+- **Mark every row of a multi-line button on its own.** A marker left open across a newline
+  records a full-width hit on each later line (it continues from column 0), so a bordered
+  three-row button wrapped in one marker makes the whole row clickable. Mark line by line,
+  then join.
+- **A button presses on the first click.** Focus-then-activate suits fields (a toggle,
+  a picker) but a labeled button is a command: one click focuses and presses it, through
+  the same handler `Enter` uses.
 
 ## Quit Behavior
 

@@ -118,6 +118,27 @@ light/dark/high-contrast themes. Test first, intermediate, and final frames with
 a deterministic clock, bounded output at tiny sizes, restoration of exposed
 background cells, and the static reduced-motion path.
 
+### Animated pages
+
+A page that animates (a settings "About", a scene) runs on a tick chain: a command that
+schedules the next tick, re-armed by each tick message while the page is visible. The chain
+has to be started by **every way the page can become visible**: arrow keys, mouse click on
+its entry in a list, a command palette entry, a link from another page. A path that
+switches the page and returns no command leaves it frozen on its first frame, and the
+bug only shows to users of that path (here: clicking with the mouse, while every test
+and demo used the keyboard).
+
+Start the chain only when the page actually changes. Re-selecting the page already open
+must start nothing, or two chains run and the animation doubles in speed. Stop the chain in
+the tick handler when the page is no longer visible, and reset frame counters when leaving
+so the intro replays.
+
+Decorative layers are usually gated on available height (a counter, string lights, a
+mascot). Adding rows to the page raises those thresholds: a page that grew by seven rows
+lost its mascot on terminals under 36 rows until the new content was made to share a row.
+After changing a scene's height budget, capture it at 24, 28, 32, and 40 rows and confirm
+nothing vital clips and the decorations still appear at common sizes.
+
 ## Theme Preview
 
 For theme pickers, preview changes live as the user navigates when rollback is reliable. Cancel should restore the previously confirmed theme. Confirm should persist only the selected theme.

@@ -1,7 +1,7 @@
 ---
 name: modern-tui
 description: Use when designing, building, or reviewing a keyboard-first TUI (terminal UI) — multi-pane layouts, command palettes, focus/selection, themes, compact terminal graphs — in Bubble Tea/Lipgloss, Ratatui/Crossterm, or a comparable framework.
-version: 1.3.0
+version: 1.4.0
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -44,7 +44,8 @@ Do not force a framework change. Detect and preserve the project's existing stac
 | Slow redraw, huge lists, high-frequency updates | `references/performance.md` |
 | Dashboards, metrics, sparklines, meters | `references/graphs.md` |
 | Writing tests for a TUI | `references/testing.md` |
-| Capturing or reviewing rendered terminal frames | `references/visual-verification.md` |
+| Capturing or reviewing rendered terminal frames, or proving an animation or click works | `references/visual-verification.md`, `scripts/pty_frames.py` |
+| Clickable regions in a cell-drawn page, or an animated page | `references/interaction.md#mouse`, `references/design-language.md#animated-pages` |
 | Reviewing someone's TUI | `references/review-checklist.md` |
 
 ## Framework Selection
