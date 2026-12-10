@@ -122,6 +122,14 @@ Do not duplicate the entire help screen in the footer.
 
 For ranked search, show enough source context to explain results.
 
+Fuzzy filters read best as: a subsequence match on the name, case-insensitive; space-separated
+terms all required, in any order; ranked by score (prefix, word-start and camelCase hits and
+contiguous runs up, gaps down; ties go to the shorter name) with the original sort restored when
+the query clears; the parent (`..`) row pinned on top; the cursor moved to the best match on each
+edit so `Enter` opens it; the matched letters bold/underlined rather than recolored (it cannot
+lose contrast); a query containing glob characters stays a glob and keeps the sort order. Reject
+non-matches with a cheap greedy subsequence test before running the alignment.
+
 ## Forms
 
 Forms need explicit focus order, clear active field treatment, validation messages close to the relevant field, and safe handling of secrets.
@@ -134,6 +142,14 @@ Never reveal stored passwords/API keys merely because a field receives focus. Ma
 - **Collapse to one pane in narrow terminals.** `Tab` switches panes; `Enter` on a category opens its controls without changing a value. `Esc` closes the active editor, returns to the categories, then returns to the originating workspace. Preserve the selected category and row across resize and when returning from a child dialog.
 - **Reuse the real editors.** Route configuration rows to existing theme pickers, connection managers, or permission dialogs. Keep their validation and confirmation behavior; a second form should not become a second way to apply the same setting.
 - **Say when each choice takes effect.** Distinguish immediate changes, changes saved on exit, and options applied on restart. If the UI layers saved preferences over a config file, leave untouched defaults inherited and preserve explicit `false` separately from unset. Cancelling a preview must not persist its temporary value.
+- **Two-pane category/detail modals.** `←` returns to the categories unless the cursor is editing
+  text (then it moves the caret); it never changes a value. `Esc` steps back one level, and
+  closes only from the categories. `→`/`Enter` on a category steps in. With no text field in the
+  panel, change values with `→`/`Space` (forward) and `-` (back), since `←` is taken. Up/down wrap
+  inside the focused pane.
+- **Hints are one line.** Cut a long hint with an ellipsis instead of wrapping it: a wrapped hint
+  makes some rows two lines and some three, and the rows below shift as you move. Write hints
+  short enough that they rarely need cutting.
 
 Verify in a real terminal: enter Settings from a populated workspace, resize with a control selected, cancel an editor, return to the workspace, and relaunch to confirm that the intended changes persisted.
 
@@ -155,6 +171,11 @@ Useful mouse behaviors:
 - rows can be selected/clicked
 - tabs can be clicked
 - resize handles only when visually discoverable
+- **A wheel tick is a button press.** Bubble Tea v1 reports it as `MouseActionPress` with
+  `Button == MouseButtonWheelUp/Down`, so a handler that treats every press as a click moves the
+  cursor to the row under the pointer and scrolls nothing. Switch on `Button` first: wheel scrolls
+  the pane under the pointer (about 3 rows a notch, moving the cursor only when it would leave
+  the window), left press/drag selects, right and middle do nothing.
 
 Avoid hidden mouse-only capabilities.
 

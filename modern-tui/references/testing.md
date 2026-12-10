@@ -112,6 +112,13 @@ Snapshot only the surfaces whose exact look is part of the product: main layout,
   contrast floor, but a near-black theme cannot reach the floor even with pure black (1.28 vs 1.6).
   Assert what the code guarantees (darker than the page; clears the floor where it can; otherwise
   the darkest color available), not the constant.
+- **Every cell of a panel needs a background.** A segment built as `"  " + style.Render(x)`
+  leaves the two leading spaces unstyled, so whatever is behind the panel (or the terminal's own
+  color) shows through to the left of the label. It is invisible in a stripped golden. Force
+  `TrueColor`, walk each row's SGR sequences (reset/`0`/`49` clears the background, `40-47`,
+  `100-107` and `48;2;r;g;b` / `48;5;n` set it; skip the arguments of `38`/`48`), and fail on any
+  printed cell with none inside the panel's box. Find the box from the title border's column and
+  the panel's known width and height. Undo the fix once and confirm it names the exact columns.
 
 ## Commands
 

@@ -168,6 +168,27 @@ binary, repo, AUR package, `RELEASE_NOTES=changelog`). Facts verified in `tidema
 general Go release/versioning checklist lives in the `go-cli-workflow` skill — including
 the `git describe --match 'v*'` tag-series trap. Don't duplicate it here.
 
+## TideFTP specifics
+
+- **Settings are a TideMail-style two-pane panel, and the owner hates the flat list.** Sections
+  down the left (current one in capitals + accent), that section's rows on the right, a `▌` rail
+  plus brighter label on the focused row (no filled bar), `● on` / `○ off` toggles, a quiet
+  `· hint` line under every row. Floating, never full screen. The rules are in TideFTP's own
+  `AGENTS.md`; read it before touching settings. tideui's `SoftRow` highlights with a filled bar,
+  so the rail/toggle/group-title rows are drawn by hand (`settings_view.go`), copying
+  `tidemail/internal/ui/soft_panel.go` and `form_render.go`, on the same surface the pills use.
+  Rendering rules, details in `modern-tui` (`interaction.md`, `testing.md`).
+- **Release notes are empty unless the changelog heading matches the tag.** TideFTP's
+  `release.yml` copies the section headed exactly `## <tag>` out of `CHANGELOG.md`. Entries kept
+  under `## Unreleased` ship as an empty release (v0.5.0 and v0.5.1 did). `./release.sh` (the
+  `cmd/release` TUI) stages everything with `git add -A`, pushes `main`, then tags; with a clean
+  tree it still tags and releases the current commit, so a commit pushed a minute earlier is
+  released without asking.
+- **Desktop notifications shell out** (`internal/notify`): `osascript` on macOS, `notify-send` on
+  Linux, text passed as argv (AppleScript reads `item N of argv`; `notify-send -- title body`) so
+  file names cannot become script. Off by default, announced once when the queue is idle, no scan
+  running and no checksum pending; a failure goes to the log, never the status line.
+
 ## Async state in Bubble Tea
 
 Commands run concurrently and often carry snapshots of model state. When a command saves or mutates state, give the operation a session identity and revision, serialize writes that share a durable record, and let only the acknowledgment for the current revision clear dirty state. Closing, discarding, reopening, and undoing work must also define what happens to outstanding commands. Check both the command result and the visible/durable state in a regression test.
