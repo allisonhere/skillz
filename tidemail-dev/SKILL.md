@@ -37,11 +37,14 @@ Go + Bubble Tea, module `github.com/allisonhere/tidemail`).
 ## Verifying
 
 ```bash
-gofmt -l . ; go vet ./... ; go test ./internal/ui -run 'Area'   # targeted first
+gofmt -l . ; go vet ./... ; golangci-lint run                 # CI's Lint job is separate and strict
+go test ./internal/ui -run 'Area'                               # targeted first
 go test ./...                                                   # ui suite ~110 s
 ```
 
-`TestLargeSelectionConfirmsOnce` (`plugin_bulk_test.go`) is flaky and unrelated to most
+`golangci-lint` flags what `go vet` does not (ineffectual assignments and unused helpers in
+**test files** too); a push that skips it fails CI's Lint job every time, which is how eleven
+runs in a row went red. `TestLargeSelectionConfirmsOnce` (`plugin_bulk_test.go`) is flaky and unrelated to most
 changes; rerun before blaming your diff. Test helpers already in `internal/ui` (reuse them,
 and do not redeclare `key`, `deliver`, `sendKey`, `mustJSON`): `mouseTestModel`,
 `clickOverlayHit`, `settingsMouseModel`, `modelWithTwoAccounts`, `taggedInboxModel`,
